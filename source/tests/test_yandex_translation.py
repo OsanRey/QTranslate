@@ -3,7 +3,9 @@ from pathlib import Path
 import re
 import unittest
 from unittest.mock import Mock
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, urlsplit
+
+from qtranslate import yandex_tags, yandex_web
 
 
 class YandexTests(unittest.TestCase):
@@ -14,7 +16,7 @@ class YandexTests(unittest.TestCase):
         tree.body = [node for node in tree.body if isinstance(node, ast.FunctionDef)
                      and node.name in names]
         self.http = Mock()
-        scope = dict(requests=self.http, re=re, urlencode=urlencode)
+        scope = dict(requests=self.http, re=re, yandex_web=yandex_web, yandex_tags=yandex_tags)
         exec(compile(tree, str(path), "exec"), scope)
         self.translate = scope["yandex_translate"]
         self.url = scope["yandex_web_url"]
@@ -78,3 +80,38 @@ class YandexTests(unittest.TestCase):
         self.assertEqual(parse_qs(url.query), {
             "source_lang": ["ru"], "target_lang": ["en"], "text": [text]})
         self.assertFalse(self.url(text * 300, "ru", "en"))
+
+    def test_qualified_name_and_repeated_identifier_in_caption(self):
+        text = (r"misty \(73fox\), garden, child, aged down, oversized shirt. "
+                "Misty (73fox), an aged down child, wears an oversized shirt. "
+                "They see Misty (73fox).")
+        self.http.post.side_effect = [
+            Mock(json=lambda: {"code": 200, "text": ["сад", "ребёнок"]}),
+            Mock(json=lambda: {"code": 200, "text": ["Мисти (QTX0000) и Мисти (QTX0001)."]}),
+        ]
+        result = self.translate(text, "ru", "en")
+        self.assertEqual(result, "misty (73fox), сад, ребёнок, персонаж в более "
+                         "юном возрасте, свободная рубашка. Мисти (73fox) и Мисти (73fox).")
+        caption = self.http.post.call_args.kwargs["data"]["text"]
+        self.assertIn("a child portrayed at a younger age", caption)
+        self.assertIn("loose-fitting shirt", caption)
+        self.assertNotIn("73fox", caption)
+
+    def test_corrupt_marker_retries_without_identifier(self):
+        self.http.post.side_effect = [
+            Mock(json=lambda: {"code": 200, "text": ["Ошибка (73 года)"]}),
+            Mock(json=lambda: {"code": 200, "text": ["Автор", "вернулся."]}),
+        ]
+        result = self.translate("Author (73fox) returned.", "ru", "en")
+        self.assertEqual(result, "Автор (73fox) вернулся.")
+
+    def test_no_ru_glossary_for_other_targets(self):
+        self.http.post.return_value.json.return_value = {"code": 200, "text": ["jung", "Garten"]}
+        self.assertEqual(self.translate("Misty (73fox), aged down, garden", "de", "en"),
+                         "Misty (73fox), jung, Garten")
+
+    def test_ordinary_parentheses_and_prose_are_untouched(self):
+        text = "A child (age 10) wears an oversized shirt in the play (2025)."
+        self.http.post.return_value.json.return_value = {"code": 200, "text": ["Ответ."]}
+        self.translate(text, "ru", "en")
+        self.assertEqual(self.http.post.call_args.kwargs["data"]["text"], text)

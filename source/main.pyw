@@ -8,7 +8,6 @@ import json
 import sys
 import tempfile
 import webbrowser
-from urllib.parse import urlencode
 import tkinter as tk
 import tkinter.font as tkfont
 from pathlib import Path
@@ -32,6 +31,7 @@ from PIL import (
     ImageGrab,
     ImageTk,
 )
+from qtranslate import yandex_tags, yandex_web
 from qtranslate.download_window import ModelDownloadWindow, ModelMoveWindow
 from qtranslate.toast_window import StatusToast
 from qtranslate.text_processing import ocr_text_for_translation, translate_ocr_units, is_bracket_list
@@ -431,8 +431,7 @@ def comparable_language_code(language_code):
 
 
 def yandex_web_url(text, source, target):
-    query = urlencode({"source_lang": source, "target_lang": target, "text": text})
-    url = "https://translate.yandex.ru/?" + query
+    url = yandex_web.page_url(text, source, target)
     return url if len(url) <= 2000 else ""
 
 
@@ -509,36 +508,17 @@ def yandex_translate(text, target_language, source_language=None):
         return [value.strip() for value in values]
 
     translated_parts = []
-    # A count tag followed by short comma-separated labels often precedes
-    # a prose caption. Keep the separators local and send labels as a batch.
-    prefix = re.match(
-        r"\s*(\d+[A-Za-z]{3,}[ \t]*,[^.!?\r\n]{1,1490})(?=[.!?\r\n]|\Z)", text
+    prefix, text = yandex_tags.translate_prefix(
+        text, request_translation, (source_language, target_language) == ("en", "ru")
     )
-    if prefix:
-        fields = re.split(r"([ \t]*,[ \t]*)", prefix[1])
-        tags = fields[::2]
-        if tags[-1] == "":
-            tags.pop()
-        if len(tags) >= 3 and all(
-            re.fullmatch(r"[\w' -]+", tag) and 1 <= len(tag.split()) <= 5
-            for tag in tags
-        ):
-            translated_tags = []
-            for start in range(0, len(tags), 32):
-                translated_tags.extend(request_translation(tags[start:start + 32]))
-            fields[:2 * len(tags):2] = translated_tags
-            end = prefix.end()
-            if text[end:end + 1] in (".", "!", "?"):
-                end += 1
-            translated_parts.extend((text[:prefix.start(1)], "".join(fields), text[prefix.end():end]))
-            text = text[end:]
+    translated_parts.append(prefix)
 
     for text_part in split_yandex_text(text):
         body = text_part.strip()
         if not body:
             translated_parts.append(text_part)
             continue
-        translation = request_translation(body)[0]
+        translation = yandex_tags.translate_caption(body, request_translation)
         translated_parts.extend((
             text_part[:len(text_part) - len(text_part.lstrip())],
             translation,
@@ -888,7 +868,7 @@ class SimpleQTranslate(ctk.CTk):
             return
 
         engine = settings.get("translator_engine")
-        if engine in ("Google", "Yandex", "Офлайн", "LM Studio", "Ollama"):
+        if engine in ("Google", "Yandex", "Yandex API", "Офлайн", "LM Studio", "Ollama"):
             self.translator_engine = engine
 
         offline_model_id = settings.get("offline_model_id")
@@ -1121,7 +1101,7 @@ class SimpleQTranslate(ctk.CTk):
         elif direction:
             width = max(width, 365)
         if web_url:
-            width = min(maximum_width, max(width, 455))
+            width = min(maximum_width, max(width, 515))
         self.textbox.delete("1.0", "end")
         self.textbox.insert("1.0", text)
         height = self.popup_text_height(width, maximum_height)
@@ -1161,7 +1141,7 @@ class SimpleQTranslate(ctk.CTk):
         self.replace_button.pack_forget()
         if direction:
             self.direction_label.configure(
-                text=direction.removesuffix(" · Yandex") if web_url else direction
+                text=direction.replace(" · Yandex · ", " · ") if web_url else direction
             )
             self.direction_label.pack(side="left", padx=(3, 8))
         if web_url:
@@ -1469,7 +1449,7 @@ class SimpleQTranslate(ctk.CTk):
                         result_mode,
                         provider,
                         yandex_web_url(text, source_language, target_language)
-                        if provider == "Yandex" and result_mode == "translation" else "",
+                        if provider.startswith("Yandex · ") and result_mode == "translation" else "",
                     )
                 )
             finally:
@@ -2100,12 +2080,12 @@ class SimpleQTranslate(ctk.CTk):
         translator_menu = pystray.Menu(
             *[
                 pystray.MenuItem(
-                    name,
+                    "Yandex (сайт)" if name == "Yandex" else name,
                     self.make_menu_action("translator", name),
                     checked=self.make_menu_check("translator", name),
                     radio=True,
                 )
-                for name in ("Google", "Yandex")
+                for name in ("Google", "Yandex", "Yandex API")
             ],
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(
@@ -2496,6 +2476,8 @@ class SimpleQTranslate(ctk.CTk):
     def set_translator_engine(self, value):
         previous = self.translator_engine
         self.translator_engine = value
+        if value == "Yandex" and previous != value and self.enabled:
+            yandex_web.warm_up(self.target_language)
         if previous == "Офлайн" and value != "Офлайн":
             offline_translator.unload()
         self.commands.put(("status_toast", self.translator_status_text()))
@@ -2744,6 +2726,7 @@ class SimpleQTranslate(ctk.CTk):
 
     def close_app(self):
         self.ocr_cancel_event.set()
+        yandex_web.close()
         vl_ocr.stop()
         if self.model_download_window is not None and self.model_download_window.winfo_exists():
             self.model_download_window.cancel_event.set()
@@ -2882,12 +2865,20 @@ def perform_translation(text, target_language=None):
 
     primary_provider = app.translator_engine
     try:
-        if primary_provider == "Yandex":
+        if primary_provider in ("Yandex", "Yandex API"):
+            if primary_provider == "Yandex":
+                try:
+                    result = yandex_web.translate(text, source_language, resolved_target)
+                    return result, source_language, resolved_target, "Yandex · сайт"
+                except yandex_web.SiteUnavailable:
+                    pass
             result = yandex_translate(
                 service_text,
                 resolved_target,
                 source_language,
             )
+            label = "резерв API" if primary_provider == "Yandex" else "API"
+            return result, source_language, resolved_target, f"Yandex · {label}"
         else:
             result = google_translate(
                 service_text,
@@ -2969,7 +2960,7 @@ def translate_task():
                     target_language,
                     provider,
                     yandex_web_url(selected_text, source_language, target_language)
-                    if provider == "Yandex" else "",
+                    if provider.startswith("Yandex · ") else "",
                 )
             )
     finally:
@@ -2997,6 +2988,34 @@ def on_ocr_hotkey():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--yandex-speed-self-test"]:
+        # Only built-in neutral samples. Do not log user selections.
+        try:
+            samples = ("The train arrived on time.", "Two cats are sitting in the sunshine.",
+                       "We walked across the bridge.")
+            results = []
+            timings = []
+            for sample in samples:
+                started = time.monotonic()
+                results.append(yandex_web.translate(sample, "en", "ru"))
+                timings.append(round(time.monotonic() - started, 3))
+            print(json.dumps(timings))
+            valid = len(set(results)) == len(samples) and all(
+                re.search("[А-Яа-яЁё]", result) for result in results
+            )
+            raise SystemExit(0 if valid else 2)
+        except yandex_web.SiteUnavailable:
+            raise SystemExit(1)
+        finally:
+            yandex_web.close()
+    if sys.argv[1:] == ["--yandex-web-self-test"]:
+        try:
+            result = yandex_web.translate("The train arrived on time.", "en", "ru")
+            raise SystemExit(0 if re.search("[А-Яа-яЁё]", result) else 2)
+        except yandex_web.SiteUnavailable:
+            raise SystemExit(1)
+        finally:
+            yandex_web.close()
     if len(sys.argv) == 4 and sys.argv[1] == "--vl-ocr-self-test":
         try:
             model_pack_manager.set_models_root(sys.argv[2])
@@ -3055,4 +3074,6 @@ if __name__ == "__main__":
     )
     app.save_settings()
     app.start_tray()
+    if app.enabled and app.translator_engine == "Yandex":
+        yandex_web.warm_up(app.target_language)
     app.mainloop()

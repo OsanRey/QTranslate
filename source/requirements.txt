@@ -13,3 +13,4 @@ ctranslate2==4.8.1
 sentencepiece==0.2.1
 langid==1.1.6
 pyinstaller==6.21.0
+playwright==1.66.1
