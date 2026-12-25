@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="226" viewBox="0 0 960 226">
+  <title>QTranslate — экранный переводчик для Windows</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35">
+      <stop stop-color="#101827"/><stop offset="1" stop-color="#19375a"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#96cfff" opacity=".21"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="226" rx="22" fill="url(#bg)"/>
+  <rect x="500" y="10" width="440" height="206" fill="url(#grid)"/>
+  <g font-family="Segoe UI,DejaVu Sans,sans-serif">
+    <text x="46" y="103" font-size="62" font-weight="700" fill="#f6faff">QTranslate</text>
+    <text x="50" y="151" font-size="21" fill="#b8d9ff">Экранный переводчик для Windows</text>
+    <path d="M540 80V52h28m212 0h28v28m0 24v28h-28m-212 0h-28v-28" stroke="#6cddea" stroke-width="3" fill="none"/>
+    <rect x="559" y="70" width="230" height="43" rx="5" fill="#255aa5"/>
+    <text x="674" y="100" text-anchor="middle" font-size="23" fill="white">Hello, world!</text>
+    <rect x="643" y="122" width="264" height="64" rx="13" fill="#eef7ff"/>
+    <text x="775" y="162" text-anchor="middle" font-size="24" font-weight="600" fill="#132d50">Привет, мир!</text>
+  </g>
+</svg>

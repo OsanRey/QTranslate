@@ -1,0 +1,13 @@
+/build_env/
+/build_support/
+/.build_temp/
+/release/
+/models/
+/source/build/
+/source/dist/
+__pycache__/
+*.py[cod]
+*.part
+*.log
+config.json
+.env

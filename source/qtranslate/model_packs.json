@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "paddleocr_vl_1_6": {
+      "category": "ocr",
+      "display_name": "PaddleOCR-VL 1.6",
+      "menu_label": "Многоязычный · PaddleOCR-VL · 1,71 ГиБ",
+      "engine": "llama_cpp_ocr",
+      "version": "1.6-511b096-b11056",
+      "total_bytes": 1835993571,
+      "files": [
+        {
+          "path": "model.gguf",
+          "size": 935769056,
+          "sha256": "f3ae46ec885050acf4b3d31944431e1fd90d50664fb09126af4a3c050ba14ee8",
+          "sources": [
+            "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6-GGUF/resolve/511b09642bb324401f15f97cc23bc67e8f0a291d/PaddleOCR-VL-1.6-GGUF.gguf",
+            "https://hf-mirror.com/PaddlePaddle/PaddleOCR-VL-1.6-GGUF/resolve/511b09642bb324401f15f97cc23bc67e8f0a291d/PaddleOCR-VL-1.6-GGUF.gguf"
+          ]
+        },
+        {
+          "path": "mmproj.gguf",
+          "size": 881770560,
+          "sha256": "204d757d7610d9b3faab10d506d69e5b244e32bf765e2bab2d0167e65e0a058a",
+          "sources": [
+            "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6-GGUF/resolve/511b09642bb324401f15f97cc23bc67e8f0a291d/PaddleOCR-VL-1.6-GGUF-mmproj.gguf",
+            "https://hf-mirror.com/PaddlePaddle/PaddleOCR-VL-1.6-GGUF/resolve/511b09642bb324401f15f97cc23bc67e8f0a291d/PaddleOCR-VL-1.6-GGUF-mmproj.gguf"
+          ]
+        },
+        {
+          "path": "runtime.zip",
+          "size": 18453955,
+          "sha256": "a2668a200ca7271e66af0a54fd4376aaf8ae0b2a562cf7a63c41d8fd2a8245fa",
+          "sources": [
+            "https://github.com/ggml-org/llama.cpp/releases/download/b11056/llama-b11056-bin-win-cpu-x64.zip"
+          ]
+        }
+      ]
+    },
+    "nllb_200_600m_int8": {
+      "category": "translate",
+      "display_name": "NLLB-200 600M",
+      "menu_label": "Сбалансированная · 601 МБ",
+      "menu_order": 2,
+      "engine": "nllb",
+      "version": "1.0.0",
+      "total_bytes": 630477782,
+      "files": [
+        {
+          "path": "model.bin",
+          "size": 619704329,
+          "sha256": "ca3362e6e81906c0cf9c33bd6917674222c71d69617d0afb18507ce0b6c2e2e8",
+          "sources": [
+            "https://huggingface.co/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/model.bin",
+            "https://hf-mirror.com/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/model.bin"
+          ]
+        },
+        {
+          "path": "sentencepiece.bpe.model",
+          "size": 4852054,
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+          "sources": [
+            "https://huggingface.co/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/sentencepiece.bpe.model",
+            "https://hf-mirror.com/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/sentencepiece.bpe.model"
+          ]
+        },
+        {
+          "path": "shared_vocabulary.json",
+          "size": 5921176,
+          "sha256": "af53bfd0e6f726209e7325e45b87ab3b14e5856f7d42d7b9be91de3287c45267",
+          "sources": [
+            "https://huggingface.co/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/shared_vocabulary.json",
+            "https://hf-mirror.com/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/shared_vocabulary.json"
+          ]
+        },
+        {
+          "path": "config.json",
+          "size": 223,
+          "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af",
+          "sources": [
+            "https://huggingface.co/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/config.json",
+            "https://hf-mirror.com/osa911/nllb-200-distilled-600M-ct2-int8/resolve/46858753dbaf8eb5e21bb6f0037c3b90851e090a/config.json"
+          ]
+        }
+      ]
+    },
+    "nllb_200_1_3b_int8": {
+      "category": "translate",
+      "display_name": "NLLB-200 1.3B",
+      "menu_label": "Высокое качество · 1,32 ГБ",
+      "menu_order": 3,
+      "engine": "nllb",
+      "version": "1.0.0",
+      "total_bytes": 1388530039,
+      "files": [
+        {
+          "path": "model.bin",
+          "size": 1377755738,
+          "sha256": "89dc4b9eb7f4dcd3ff36023c9b1c55fcecb47ddc0df97ab31b068ef9cf194940",
+          "sources": [
+            "https://huggingface.co/OpenNMT/nllb-200-distilled-1.3B-ct2-int8/resolve/70f572adafa4794890ce7826156a4209717855af/model.bin",
+            "https://hf-mirror.com/OpenNMT/nllb-200-distilled-1.3B-ct2-int8/resolve/70f572adafa4794890ce7826156a4209717855af/model.bin"
+          ]
+        },
+        {
+          "path": "sentencepiece.bpe.model",
+          "size": 4852054,
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+          "sources": [
+            "https://huggingface.co/facebook/nllb-200-distilled-1.3B/resolve/7be3e24664b38ce1cac29b8aeed6911aa0cf0576/sentencepiece.bpe.model",
+            "https://hf-mirror.com/facebook/nllb-200-distilled-1.3B/resolve/7be3e24664b38ce1cac29b8aeed6911aa0cf0576/sentencepiece.bpe.model"
+          ]
+        },
+        {
+          "path": "shared_vocabulary.json",
+          "size": 5921176,
+          "sha256": "af53bfd0e6f726209e7325e45b87ab3b14e5856f7d42d7b9be91de3287c45267",
+          "sources": [
+            "https://huggingface.co/OpenNMT/nllb-200-distilled-1.3B-ct2-int8/resolve/70f572adafa4794890ce7826156a4209717855af/shared_vocabulary.json",
+            "https://hf-mirror.com/OpenNMT/nllb-200-distilled-1.3B-ct2-int8/resolve/70f572adafa4794890ce7826156a4209717855af/shared_vocabulary.json"
+          ]
+        },
+        {
+          "path": "config.json",
+          "size": 1071,
+          "sha256": "bb11352c2579e31d4251500cd3d813beb6ab083c8a60268db52e9698c1c9cda2",
+          "sources": [
+            "https://huggingface.co/OpenNMT/nllb-200-distilled-1.3B-ct2-int8/resolve/70f572adafa4794890ce7826156a4209717855af/config.json",
+            "https://hf-mirror.com/OpenNMT/nllb-200-distilled-1.3B-ct2-int8/resolve/70f572adafa4794890ce7826156a4209717855af/config.json"
+          ]
+        }
+      ]
+    },
+    "nllb_200_3_3b_int8": {
+      "category": "translate",
+      "display_name": "NLLB-200 3.3B",
+      "menu_label": "Максимальное качество · 3,37 ГБ",
+      "menu_order": 4,
+      "engine": "nllb",
+      "version": "1.0.0",
+      "total_bytes": 3366822263,
+      "files": [
+        {
+          "path": "model.bin",
+          "size": 3356047962,
+          "sha256": "b7540c4e19aa2a5079c89241ffccb49711705ca8b1d255cea00c3216dc7d5165",
+          "sources": [
+            "https://huggingface.co/OpenNMT/nllb-200-3.3B-ct2-int8/resolve/28d998cc8548ad62f4f98cf8860928c3af99b97b/model.bin",
+            "https://hf-mirror.com/OpenNMT/nllb-200-3.3B-ct2-int8/resolve/28d998cc8548ad62f4f98cf8860928c3af99b97b/model.bin"
+          ]
+        },
+        {
+          "path": "sentencepiece.bpe.model",
+          "size": 4852054,
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+          "sources": [
+            "https://huggingface.co/facebook/nllb-200-distilled-1.3B/resolve/7be3e24664b38ce1cac29b8aeed6911aa0cf0576/sentencepiece.bpe.model",
+            "https://hf-mirror.com/facebook/nllb-200-distilled-1.3B/resolve/7be3e24664b38ce1cac29b8aeed6911aa0cf0576/sentencepiece.bpe.model"
+          ]
+        },
+        {
+          "path": "shared_vocabulary.json",
+          "size": 5921176,
+          "sha256": "af53bfd0e6f726209e7325e45b87ab3b14e5856f7d42d7b9be91de3287c45267",
+          "sources": [
+            "https://huggingface.co/OpenNMT/nllb-200-3.3B-ct2-int8/resolve/28d998cc8548ad62f4f98cf8860928c3af99b97b/shared_vocabulary.json",
+            "https://hf-mirror.com/OpenNMT/nllb-200-3.3B-ct2-int8/resolve/28d998cc8548ad62f4f98cf8860928c3af99b97b/shared_vocabulary.json"
+          ]
+        },
+        {
+          "path": "config.json",
+          "size": 1071,
+          "sha256": "fa393269e093784425d78115fa8c223722f6432fab71ae972e6e7b869ce916f2",
+          "sources": [
+            "https://huggingface.co/OpenNMT/nllb-200-3.3B-ct2-int8/resolve/28d998cc8548ad62f4f98cf8860928c3af99b97b/config.json",
+            "https://hf-mirror.com/OpenNMT/nllb-200-3.3B-ct2-int8/resolve/28d998cc8548ad62f4f98cf8860928c3af99b97b/config.json"
+          ]
+        }
+      ]
+    },
+    "m2m100_418m_int8": {
+      "category": "translate",
+      "display_name": "M2M100 418M",
+      "menu_label": "Компактная · 473 МБ",
+      "menu_order": 1,
+      "engine": "m2m100",
+      "version": "1.0.0",
+      "total_bytes": 495887877,
+      "files": [
+        {
+          "path": "model.bin",
+          "size": 490667752,
+          "sha256": "a1826980fc5c037e69c7ac94fcb56c03001a66f380eb71863cc0a3879e71421b",
+          "sources": [
+            "https://huggingface.co/gn64/M2M100_418M_CTranslate2/resolve/18e406c615ef2991fa74d53734bf66b0a6b10cb4/model.bin",
+            "https://huggingface.co/vongocanhthi/M2M100_418M_CTranslate2/resolve/85f2f2c690215309f6d72b740156fa3888eee84e/model.bin"
+          ]
+        },
+        {
+          "path": "sentencepiece.bpe.model",
+          "size": 2423393,
+          "sha256": "d8f7c76ed2a5e0822be39f0a4f95a55eb19c78f4593ce609e2edbc2aea4d380a",
+          "sources": [
+            "https://huggingface.co/gn64/M2M100_418M_CTranslate2/resolve/18e406c615ef2991fa74d53734bf66b0a6b10cb4/sentencepiece.bpe.model",
+            "https://huggingface.co/vongocanhthi/M2M100_418M_CTranslate2/resolve/85f2f2c690215309f6d72b740156fa3888eee84e/sentencepiece.bpe.model"
+          ]
+        },
+        {
+          "path": "shared_vocabulary.json",
+          "size": 2796509,
+          "sha256": "7eb5d0ff184c6095c7c10f9911c0aea492250abd12854f9c3d787c64b1c6397e",
+          "sources": [
+            "https://huggingface.co/gn64/M2M100_418M_CTranslate2/resolve/18e406c615ef2991fa74d53734bf66b0a6b10cb4/shared_vocabulary.json",
+            "https://huggingface.co/vongocanhthi/M2M100_418M_CTranslate2/resolve/85f2f2c690215309f6d72b740156fa3888eee84e/shared_vocabulary.json"
+          ]
+        },
+        {
+          "path": "config.json",
+          "size": 223,
+          "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af",
+          "sources": [
+            "https://huggingface.co/gn64/M2M100_418M_CTranslate2/resolve/18e406c615ef2991fa74d53734bf66b0a6b10cb4/config.json",
+            "https://huggingface.co/vongocanhthi/M2M100_418M_CTranslate2/resolve/85f2f2c690215309f6d72b740156fa3888eee84e/config.json"
+          ]
+        }
+      ]
+    }
+  }
+}

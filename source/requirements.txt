@@ -1,0 +1,15 @@
+customtkinter==6.0.0
+keyboard==0.13.5
+pyperclip==1.11.0
+deep-translator==1.11.4
+pystray==0.19.5
+requests==2.34.2
+pillow==12.3.0
+dxcam==0.3.0
+comtypes==1.4.16
+rapidocr==3.9.2
+onnxruntime==1.29.0
+ctranslate2==4.8.1
+sentencepiece==0.2.1
+langid==1.1.6
+pyinstaller==6.21.0
